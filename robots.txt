@@ -1,0 +1,4 @@
+User-agent: BlogRadar
+Disallow: /
+
+Sitemap: https://tinky.eu.cc/sitemap.xml
