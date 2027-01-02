@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+ <title id="title">博客汇动态方形标记</title>
+ <desc id="desc">白色声波从圆点向外扩散的动态博客汇标记。</desc>
+ <style>
+  .background{fill:#2563eb}
+  .wave{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:24;transform-box:view-box;transform-origin:44px 216px;opacity:0;animation:wave 6s linear infinite}
+  .wave--two{animation-delay:2s}
+  .wave--three{animation-delay:4s}
+  .dot{fill:#fff;transform-box:view-box;transform-origin:44px 216px;animation:dot 2s ease-in-out infinite}
+  @keyframes wave{0%,1%{opacity:0;transform:translate(-7px,7px) scale(.62)}4%{opacity:.9}20%{opacity:.62}32%,100%{opacity:0;transform:translate(10px,-10px) scale(1.08)}}
+  @keyframes dot{0%,100%{opacity:.74;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
+  @media(prefers-reduced-motion:reduce){.wave{animation:none;opacity:.72;transform:none}.wave--two,.wave--three{opacity:.28}.dot{animation:none;opacity:1;transform:none}}
+ </style>
+ <rect class="background" width="256" height="256" rx="64"/>
+ <g class="wave wave--one"><path d="M32 128a96 96 0 0 1 96 96"/><path d="M32 48a176 176 0 0 1 176 176"/></g>
+ <g class="wave wave--two"><path d="M32 128a96 96 0 0 1 96 96"/><path d="M32 48a176 176 0 0 1 176 176"/></g>
+ <g class="wave wave--three"><path d="M32 128a96 96 0 0 1 96 96"/><path d="M32 48a176 176 0 0 1 176 176"/></g>
+ <circle class="dot" cx="44" cy="216" r="14"/>
+</svg>

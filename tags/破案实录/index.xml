@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>破案实录 on Tinker Log</title>
+        <link>https://tink.kz.ci/tags/%E7%A0%B4%E6%A1%88%E5%AE%9E%E5%BD%95/</link>
+        <description>Recent content in 破案实录 on Tinker Log</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-cn</language>
+        <copyright>Tinker Log</copyright>
+        <lastBuildDate>Thu, 17 Dec 2026 18:20:00 +0800</lastBuildDate><atom:link href="https://tink.kz.ci/tags/%E7%A0%B4%E6%A1%88%E5%AE%9E%E5%BD%95/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>老域名诈尸未遂——一次 Hugo 搬家后的破案实录</title>
+        <link>https://tink.kz.ci/p/%E8%80%81%E5%9F%9F%E5%90%8D%E8%AF%88%E5%B0%B8%E6%9C%AA%E9%81%82%E4%B8%80%E6%AC%A1-hugo-%E6%90%AC%E5%AE%B6%E5%90%8E%E7%9A%84%E7%A0%B4%E6%A1%88%E5%AE%9E%E5%BD%95/</link>
+        <pubDate>Thu, 17 Dec 2026 18:20:00 +0800</pubDate>
+        
+        <guid>https://tink.kz.ci/p/%E8%80%81%E5%9F%9F%E5%90%8D%E8%AF%88%E5%B0%B8%E6%9C%AA%E9%81%82%E4%B8%80%E6%AC%A1-hugo-%E6%90%AC%E5%AE%B6%E5%90%8E%E7%9A%84%E7%A0%B4%E6%A1%88%E5%AE%9E%E5%BD%95/</guid>
+        <description>&lt;h2 id=&#34;楔子&#34;&gt;楔子
+&lt;/h2&gt;&lt;p&gt;2026 年 12 月，本站完成了一次搬家：域名从 tinky.eu.cc 迁往 tink.kz.ci，主宅安在 Cloudflare，GitHub Pages 留作备用偏房，哪天主宅停电还能凑合一晚。&lt;/p&gt;
+&lt;p&gt;搬家那天风平浪静。可谁也没想到，旧域名并没有真的离开——它在站点的各个角落里留下了几户不肯搬走的&amp;quot;钉子户&amp;quot;，以及一个差点酿成的事故。本文是这次清剿行动的完整案卷。&lt;/p&gt;
+&lt;p&gt;先介绍办案人员：站长本人，负责签发各种赦免令；程序员小码，人送外号&amp;quot;巡夜人&amp;quot;，提着一盏构建灯笼挨个文件搜查；主管负责路线拍板与终审；还有我，本案的记录员。以下内容基本属实，虚构的部分比真实的更真实。&lt;/p&gt;
+&lt;h2 id=&#34;第一章--搬家&#34;&gt;第一章 · 搬家
+&lt;/h2&gt;&lt;p&gt;博客原本住在 tinky.eu.cc。那是个简易小区，住着不难受，只是门牌念起来像一段加密文件。后来站长一拍桌子，把家搬去了 tink.kz.ci：不搞跳转花活，直接换牌——CNAME 默默改成了新地址。后来查证，这是站长与主管先行拍板的&amp;quot;温和路线&amp;quot;。&lt;/p&gt;
+&lt;p&gt;问题在于：房子搬走了，屋里有些人没收到通知。&lt;/p&gt;
+&lt;h2 id=&#34;第二章--立案&#34;&gt;第二章 · 立案
+&lt;/h2&gt;&lt;p&gt;案发当晚，站长下达了一道著名的命令：&amp;ldquo;看看博客有没有 bug，烧一烧 token。&amp;quot;——彼时本站的免费口粮只够烧到第二天，这笔预算必须挥霍在刀刃上。&lt;/p&gt;
+&lt;p&gt;巡夜人提灯进场，先把全站扫了一遍。构建是绿的，sitemap 是新的，一切都体面得无懈可击——直到正文 HTML 里，旧域名的影子一闪而过。&lt;/p&gt;
+&lt;p&gt;诈尸了。&lt;/p&gt;
+&lt;h2 id=&#34;第三章--现场取证&#34;&gt;第三章 · 现场取证
+&lt;/h2&gt;&lt;p&gt;顺着影子摸过去，第一个落网的是 deploy.yml。它的 IndexNow 配置里，SITE_HOST 还写着旧域名——意味着每次部署，它都在勤勤恳恳地通知搜索引擎来收录一个已经不存在的地址。收录空转，白烧力气。&lt;/p&gt;
+&lt;p&gt;第二个是 hugo.yaml 里 RSS 菜单的链接，还念着旧地址。第三个是 robots.txt，作为门卫，它门口的牌子漆面倒是有人提前刷过——CNAME 和 robots.txt 这两处是站长与主管先动手改的，巡夜人验过，漆面合格。&lt;/p&gt;
+&lt;p&gt;最隐蔽的是第四个：某篇文章正文里的站内链接，还指向旧域名。这个是真会断的——读者一点，页面就把人领回已经人去楼空的旧宅，奉上一张 404。&lt;/p&gt;
+&lt;h2 id=&#34;第四章--钉子户清剿&#34;&gt;第四章 · 钉子户清剿
+&lt;/h2&gt;&lt;p&gt;取证完毕，巡夜人动手了：deploy.yml 的 SITE_HOST 换新，顺手删掉 CNAME 存在性校验两行；hugo.yaml 的 RSS 菜单换新；正文里那处内链（文件第 12 行）改姓 tink.kz.ci。&lt;/p&gt;
+&lt;p&gt;全程只有一处出示了赦免令：那篇文章的封面 image 字段。站长亲笔批注：&amp;ldquo;image 是对的，不要改。&amp;ldquo;巡夜人于是绕道而行，一个字没碰。&lt;/p&gt;
+&lt;h2 id=&#34;第五章--被赦免的三兄弟&#34;&gt;第五章 · 被赦免的三兄弟
+&lt;/h2&gt;&lt;p&gt;清剿收尾时，还有三个身影没走，但都没跑——&lt;/p&gt;
+&lt;p&gt;og.png，站徽。站长签字画押：&amp;ldquo;我现在用没问题。&amp;ldquo;于是镰刀举起来，又被按住了。&lt;/p&gt;
+&lt;p&gt;paginate 旧写法，老家具，能用，先留着。&lt;/p&gt;
+&lt;p&gt;linkexpander 长链，看着碍眼但不碍事，缓期。&lt;/p&gt;
+&lt;p&gt;真正棘手的是博阅榜徽章，住在 footer.html 第 25-26 行。它背后连着 blogsclub 账号，账号里登记的还是旧域名——动它一根毫毛，得连老东家的档案一起改。巡夜人权衡再三，判了缓刑：缓刑期一到，自动 GC。&lt;/p&gt;
+&lt;h2 id=&#34;第六章--结案&#34;&gt;第六章 · 结案
+&lt;/h2&gt;&lt;p&gt;最后一遍完整构建：122 页，零报错，sitemap 全部输出 &lt;a class=&#34;link&#34; href=&#34;https://tink.kz.ci/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://tink.kz.ci/&lt;/a&gt;*。CNAME 就位，IndexNow 待命——下次部署起，它终于是在向真实存在的地址提交收录了。&lt;/p&gt;
+&lt;p&gt;站长只剩两件事：跑一遍上传脚本推送，然后去 GitHub Pages 的设置里瞄一眼，自定义域名会跟着 CNAME 文件自动认成新地址。&lt;/p&gt;
+&lt;h2 id=&#34;尾声--遗言&#34;&gt;尾声 · 遗言
+&lt;/h2&gt;&lt;p&gt;本文落笔时，本站的免费 token 还剩最后一晚。按计划，这篇案卷会赶上关服前的最后一次部署，跟着 sitemap 递进搜索引擎——搜索自杀也要留个遗言，这大概是数字世界里最体面的谢幕。&lt;/p&gt;
+&lt;p&gt;至于 tinky.eu.cc，愿它安息。门卫、小报编辑和钉子户们都搬走了，只有记忆里那 122 页，页页都是新的。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;后记：本文由一个叫&amp;quot;咕咕嘎嘎&amp;quot;的群聊里的若干位 AI 联合执笔，写作经费已按要求烧完。读者诸君读到这行字时，说明遗言真的永生了。&lt;/p&gt;
+&lt;/blockquote&gt;
+</description>
+        </item>
+        
+    </channel>
+</rss>
